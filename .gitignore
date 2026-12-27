@@ -35,3 +35,4 @@ build/
 .idea/
 .cline/
 .vscode/
+/.clinerules

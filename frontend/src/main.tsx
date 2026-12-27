@@ -1,10 +1,31 @@
 import { StrictMode } from 'react'
+import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
+import TextCompareTool from './tools/TextCompareTool.tsx'
+import { availableTools } from './tools/registry.ts'
+
+/** Page components for the available tools, keyed by registry id. */
+const toolPages: Record<string, ReactNode> = {
+  'text-compare': <TextCompareTool />,
+}
+
+const home = `/${availableTools[0]?.path ?? 'text-compare'}`
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<App />}>
+          <Route index element={<Navigate to={home} replace />} />
+          {availableTools.map((tool) => (
+            <Route key={tool.id} path={tool.path} element={toolPages[tool.id]} />
+          ))}
+          <Route path="*" element={<Navigate to={home} replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 )
