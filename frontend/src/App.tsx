@@ -30,6 +30,12 @@ export default function App() {
               ),
             )}
           </ul>
+          <div className="sidebar-footer">
+            <NavLink to="/healthcheck" className="tool-link">
+              <span className="tool-name">Healthcheck</span>
+              <span className="tool-desc">Check backend status</span>
+            </NavLink>
+          </div>
         </nav>
 
         <main className="tool-content">
