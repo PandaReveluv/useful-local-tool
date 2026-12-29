@@ -1,10 +1,10 @@
 package com.localtool.api;
 
 /**
- * One run of words sharing the same diff status.
+ * One run of tokens sharing the same diff status.
  *
  * @param type how this segment relates between the two texts
- * @param text the words of this segment joined by single spaces
+ * @param text the verbatim source text of this segment, whitespace preserved
  */
 public record DiffSegment(DiffType type, String text) {
 

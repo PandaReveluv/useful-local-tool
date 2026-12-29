@@ -1,10 +1,11 @@
 # useful-local-tool
 
 A local text-compare tool: paste two texts (or use the sample), and it shows a
-word-level diff with animated highlights plus added/removed/unchanged
-statistics.
+word-level diff with animated highlights plus added/removed/unchanged word and
+character statistics. Whitespace is preserved and highlighted, not hidden.
 
-- **Backend** — Spring Boot 4.x (Java 25), LCS word-diff algorithm
+- **Backend** — Spring Boot 4.x (Java 25), LCS word-diff algorithm emitting
+  whitespace-preserving verbatim segments
 - **Frontend** — Vite + React 19 + TypeScript, animated with GSAP
 
 ## Project layout
@@ -42,7 +43,8 @@ Response:
 }
 ```
 
-`ADDED` words exist only in the right text, `REMOVED` only in the left.
+Segment `text` is verbatim (all whitespace preserved, no normalization).
+`ADDED` segments exist only in the right text, `REMOVED` only in the left.
 Null inputs are treated as empty strings.
 
 ## Development mode (two processes)
