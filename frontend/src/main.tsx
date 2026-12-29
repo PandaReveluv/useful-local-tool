@@ -5,6 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 import TextCompareTool from './tools/TextCompareTool.tsx'
+import HealthCheckPage from './HealthCheckPage.tsx'
 import { availableTools } from './tools/registry.ts'
 
 /** Page components for the available tools, keyed by registry id. */
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')!).render(
           {availableTools.map((tool) => (
             <Route key={tool.id} path={tool.path} element={toolPages[tool.id]} />
           ))}
+          <Route path="healthcheck" element={<HealthCheckPage />} />
           <Route path="*" element={<Navigate to={home} replace />} />
         </Route>
       </Routes>
