@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import type { CompareRequest, CompareResponse, DiffSegment } from '../types'
@@ -24,6 +24,33 @@ function buildRows(segments: DiffSegment[]): DiffRow[] {
 }
 
 type Tone = 'added' | 'removed' | 'unchanged'
+
+const WS_MARKERS: Record<string, string> = {
+  ' ': '·',
+  '\t': '→',
+  '\n': '↵',
+}
+
+const WHITESPACE_RUN = /^[ \t\r\n\f\v]+$/
+
+/**
+ * Renders a verbatim segment: whitespace runs become decorative markers,
+ * while the real characters stay in the DOM (visually hidden) so copy &
+ * paste keep the original text.
+ */
+function renderDiffText(text: string): ReactNode {
+  return text.split(/([ \t\r\n\f\v]+)/).map((part, i) => {
+    if (part === '') return null
+    if (!WHITESPACE_RUN.test(part)) return part
+    const markers = [...part].map(ch => WS_MARKERS[ch] ?? '·').join('')
+    return (
+      <span className="ws" key={i}>
+        {markers}
+        <span className="ws-raw">{part}</span>
+      </span>
+    )
+  })
+}
 
 export default function TextCompareTool() {
   const scope = useRef<HTMLDivElement>(null)
@@ -105,7 +132,7 @@ export default function TextCompareTool() {
     <div className="app" ref={scope}>
       <header className="tool-header" data-anim="entrance">
         <h1>Text Compare</h1>
-        <p>Paste two texts below to see a word-by-word diff.</p>
+        <p>Paste two texts below to see a word-by-word diff. Whitespace is highlighted, not hidden.</p>
       </header>
 
       <form className="editor-grid" onSubmit={compare} data-anim="entrance">
@@ -155,6 +182,9 @@ export default function TextCompareTool() {
             <StatItem label="Words added" value={stats.addedWords} tone="added" />
             <StatItem label="Words removed" value={stats.removedWords} tone="removed" />
             <StatItem label="Words unchanged" value={stats.unchangedWords} tone="unchanged" />
+            <StatItem label="Chars added" value={stats.addedChars} tone="added" />
+            <StatItem label="Chars removed" value={stats.removedChars} tone="removed" />
+            <StatItem label="Chars unchanged" value={stats.unchangedChars} tone="unchanged" />
           </div>
 
           <div className="diff">
@@ -164,8 +194,12 @@ export default function TextCompareTool() {
             </div>
             {buildRows(result.segments).map((row, index) => (
               <div className={`diff-row diff-${row.type}`} key={index}>
-                <div className="diff-cell">{row.left ?? ''}</div>
-                <div className="diff-cell">{row.right ?? ''}</div>
+                <div className="diff-cell">
+                  {row.left === null ? '' : renderDiffText(row.left)}
+                </div>
+                <div className="diff-cell">
+                  {row.right === null ? '' : renderDiffText(row.right)}
+                </div>
               </div>
             ))}
           </div>
