@@ -5,12 +5,14 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 import TextCompareTool from './tools/TextCompareTool.tsx'
+import JsonFormatterTool from './tools/JsonFormatterTool.tsx'
 import HealthCheckPage from './HealthCheckPage.tsx'
 import { availableTools } from './tools/registry.ts'
 
 /** Page components for the available tools, keyed by registry id. */
 const toolPages: Record<string, ReactNode> = {
   'text-compare': <TextCompareTool />,
+  'json-formatter': <JsonFormatterTool />,
 }
 
 const home = `/${availableTools[0]?.path ?? 'text-compare'}`
