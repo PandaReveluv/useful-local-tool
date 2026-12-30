@@ -35,7 +35,7 @@ class JsonFormatControllerTest {
                 .expectStatus().isBadRequest()
                 .expectBody()
                 .jsonPath("$.formattedJson").value(Assertions::assertNull)
-                .jsonPath("$.error").value(Assertions::assertNull);
+                .jsonPath("$.error").value(Assertions::assertNotNull);
     }
 
     @Test
