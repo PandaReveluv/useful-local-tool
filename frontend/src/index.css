@@ -16,8 +16,30 @@
   color-scheme: dark;
 }
 
+:root[data-theme='light'] {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #eceef2;
+  --border: #d5d9e2;
+  --text: #1b1f2a;
+  --text-dim: #5a6172;
+  --accent: #4f6ef7;
+  --added: #ddf2e4;
+  --added-border: #9cd3b1;
+  --added-text: #14532d;
+  --removed: #f9dfe3;
+  --removed-border: #dfa2ad;
+  --removed-text: #8f1f30;
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 html,
@@ -60,6 +82,34 @@ body {
 
 .brand:hover {
   color: var(--accent);
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-toggle {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-status {
+  font-size: 0.8rem;
+  color: var(--text-dim);
 }
 
 .shell-body {
@@ -359,6 +409,13 @@ body {
   border-right: 1px solid var(--border);
 }
 
+/* Side labels are hidden on wide layouts (the diff head covers them);
+   on narrow screens they show inside each stacked cell. */
+
+.diff-cell-label {
+  display: none;
+}
+
 /* changed side gets the highlight; unchanged side stays neutral */
 
 .diff-row.diff-ADDED .diff-cell:last-child {
@@ -373,7 +430,7 @@ body {
 
 /* empty side of a changed row gets a subtle hatch */
 
-.diff-cell:empty {
+.diff-cell-empty {
   background-image: repeating-linear-gradient(
     45deg,
     transparent 0,
@@ -467,14 +524,27 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .diff-head,
+  .diff-head {
+    display: none;
+  }
+
   .diff-row {
     grid-template-columns: 1fr;
   }
 
-  .diff-head span:first-child,
   .diff-cell:first-child {
     border-right: none;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .diff-cell-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 }
 
