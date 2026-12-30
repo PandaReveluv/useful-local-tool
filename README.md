@@ -47,6 +47,32 @@ Segment `text` is verbatim (all whitespace preserved, no normalization).
 `ADDED` segments exist only in the right text, `REMOVED` only in the left.
 Null inputs are treated as empty strings.
 
+`POST /api/json-format`
+
+Request:
+
+```json
+{ "text": "{\"name\":\"tool\",\"ok\":true,\"tags\":[\"a\",\"b\"],\"note\":null}" }
+```
+
+Response (HTTP 200):
+
+```json
+{
+  "formattedJson": "{\n  \"name\" : \"tool\",\n  \"ok\" : true,\n  \"tags\" : [ \"a\", \"b\" ],\n  \"note\" : null\n}",
+  "error": null
+}
+```
+
+Any valid JSON value is accepted (object, array, string, number, boolean, or
+`null`) and pretty-printed with two-space indentation. Malformed JSON, empty
+or whitespace-only input, and trailing non-whitespace content after a JSON
+value are rejected with HTTP 400 and a displayable error message:
+
+```json
+{ "formattedJson": null, "error": "Input must not be empty" }
+```
+
 ## Development mode (two processes)
 
 1. Start the backend (port **8080**):
@@ -94,7 +120,7 @@ everything:
    ```
 
 4. Open http://localhost:8080 — Spring Boot serves the React app from
-   `static/` and the API from `/api/text-compare`.
+   `static/` and the API from `/api/text-compare` and `/api/json-format`.
 
 ## Tests
 

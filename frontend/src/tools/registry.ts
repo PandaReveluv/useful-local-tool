@@ -21,11 +21,11 @@ export const TOOLS: ToolEntry[] = [
     available: true,
   },
   {
-    id: 'json-viewer',
-    name: 'JSON Viewer',
-    description: 'Coming soon',
-    path: 'json-viewer',
-    available: false,
+    id: 'json-formatter',
+    name: 'JSON Formatter',
+    description: 'Validate and format JSON',
+    path: 'json-formatter',
+    available: true,
   },
   {
     id: 'regex-tester',
