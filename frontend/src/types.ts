@@ -23,3 +23,12 @@ export interface CompareResponse {
   segments: DiffSegment[]
   stats: DiffStats
 }
+
+export interface JsonFormatRequest {
+  text: string
+}
+
+export interface JsonFormatResponse {
+  formattedJson: string | null
+  error: string | null
+}
