@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS text_template (
+    id UUID PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    title_key VARCHAR(200) NOT NULL UNIQUE,
+    content CLOB NOT NULL
+);
