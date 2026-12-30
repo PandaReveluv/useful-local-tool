@@ -194,10 +194,12 @@ export default function TextCompareTool() {
             </div>
             {buildRows(result.segments).map((row, index) => (
               <div className={`diff-row diff-${row.type}`} key={index}>
-                <div className="diff-cell">
+                <div className={`diff-cell${row.left === null ? ' diff-cell-empty' : ''}`}>
+                  <span className="diff-cell-label">Original</span>
                   {row.left === null ? '' : renderDiffText(row.left)}
                 </div>
-                <div className="diff-cell">
+                <div className={`diff-cell${row.right === null ? ' diff-cell-empty' : ''}`}>
+                  <span className="diff-cell-label">Compared</span>
                   {row.right === null ? '' : renderDiffText(row.right)}
                 </div>
               </div>
