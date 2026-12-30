@@ -265,6 +265,17 @@ body {
   border-color: transparent;
 }
 
+/* JSON formatter: monospace input/output and a distinct read-only result surface. */
+.editor-pane textarea.json-editor {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.editor-pane textarea.json-editor[readonly] {
+  background: var(--bg);
+}
+
 .actions {
   grid-column: 1 / -1;
   display: flex;
