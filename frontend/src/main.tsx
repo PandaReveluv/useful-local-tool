@@ -6,6 +6,7 @@ import './index.css'
 import App from './App.tsx'
 import TextCompareTool from './tools/TextCompareTool.tsx'
 import JsonFormatterTool from './tools/JsonFormatterTool.tsx'
+import TextTemplateTool from './tools/TextTemplateTool.tsx'
 import HealthCheckPage from './HealthCheckPage.tsx'
 import { availableTools } from './tools/registry.ts'
 
@@ -13,6 +14,7 @@ import { availableTools } from './tools/registry.ts'
 const toolPages: Record<string, ReactNode> = {
   'text-compare': <TextCompareTool />,
   'json-formatter': <JsonFormatterTool />,
+  'text-template': <TextTemplateTool />,
 }
 
 const home = `/${availableTools[0]?.path ?? 'text-compare'}`

@@ -28,6 +28,13 @@ export const TOOLS: ToolEntry[] = [
     available: true,
   },
   {
+    id: 'text-template',
+    name: 'Text Template',
+    description: 'Save templates with placeholders and render them with your values',
+    path: 'text-template',
+    available: true,
+  },
+  {
     id: 'regex-tester',
     name: 'Regex Tester',
     description: 'Coming soon',

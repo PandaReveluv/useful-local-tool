@@ -73,6 +73,73 @@ value are rejected with HTTP 400 and a displayable error message:
 { "formattedJson": null, "error": "Input must not be empty" }
 ```
 
+`/api/text-templates` — save templates with `{name}`-style placeholders and
+render them by supplying a value for each variable.
+
+`GET /api/text-templates` returns all templates, ordered by title
+(case-insensitive):
+
+```json
+[
+  {
+    "id": "9b1c...",
+    "title": "Greeting",
+    "content": "Hello {name}, your order {order} has shipped!",
+    "variables": ["name", "order"]
+  }
+]
+```
+
+`POST /api/text-templates` creates a template (HTTP 201) and
+`PUT /api/text-templates/{id}` updates one. Request body:
+
+```json
+{ "title": "Greeting", "content": "Hello {name}, your order {order} has shipped!" }
+```
+
+Both respond with the stored template (`id`, `title`, `content`, `variables`).
+Titles are trimmed, must be 1–100 characters long, and must be unique ignoring
+case; the stored title keeps your casing. Content must be non-blank, and every
+brace in it must belong to a well-formed placeholder.
+
+`POST /api/text-templates/{id}/render` replaces each placeholder with its
+value:
+
+```json
+{ "values": { "name": "Ari", "order": "ORD-42" } }
+```
+
+```json
+{ "result": "Hello Ari, your order ORD-42 has shipped!" }
+```
+
+`values` must contain exactly one entry per placeholder — no missing, blank,
+or unknown keys. Rendering is a single pass, so values containing `{`, `}`,
+`$` or `\` are inserted literally and never interpreted as placeholders. A
+repeated variable such as `Hi {name}. Thanks, {name}` takes one value that
+fills every occurrence. `DELETE /api/text-templates/{id}` removes a template
+and returns HTTP 204.
+
+Validation failures return HTTP 400 and unknown ids HTTP 404, each with a
+displayable message:
+
+```json
+{ "error": "A template with this title already exists." }
+```
+
+Placeholder names start with a letter and continue with letters, digits or
+underscores (`{name}`, `{order_id}`); names are case-sensitive. Any other
+brace left in the content is rejected as malformed. This means literal `{` and
+`}` characters cannot appear in a template, so templates for JSON snippets or
+code containing braces are not supported.
+
+## Template storage and backup
+
+Templates are stored in an H2 file database under your home directory:
+`~/.localtool/text-templates.mv.db`. To back up, stop the app first, then copy
+the `.mv.db` file; to restore, stop the app, copy the file back to the same
+location, and start the app again.
+
 ## Development mode (two processes)
 
 1. Start the backend (port **8080**):
@@ -120,7 +187,8 @@ everything:
    ```
 
 4. Open http://localhost:8080 — Spring Boot serves the React app from
-   `static/` and the API from `/api/text-compare` and `/api/json-format`.
+   `static/` and the API from `/api/text-compare`, `/api/json-format` and
+   `/api/text-templates`.
 
 ## Tests
 

@@ -32,3 +32,27 @@ export interface JsonFormatResponse {
   formattedJson: string | null
   error: string | null
 }
+
+export interface TextTemplateSaveRequest {
+  title: string
+  content: string
+}
+
+export interface TextTemplateResponse {
+  id: string
+  title: string
+  content: string
+  variables: string[]
+}
+
+export interface TextTemplateRenderRequest {
+  values: Record<string, string>
+}
+
+export interface TextTemplateRenderResponse {
+  result: string
+}
+
+export interface TextTemplateErrorResponse {
+  error: string
+}

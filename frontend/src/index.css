@@ -265,6 +265,24 @@ body {
   border-color: transparent;
 }
 
+.editor-pane input,
+.editor-pane select {
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.editor-pane input:focus,
+.editor-pane select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
 /* JSON formatter: monospace input/output and a distinct read-only result surface. */
 .editor-pane textarea.json-editor {
   font-family: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
